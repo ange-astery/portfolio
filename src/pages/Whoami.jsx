@@ -5,14 +5,7 @@ import BackLink from '../components/BackLink'
 import Section from '../components/Section'
 import { profile } from '../content/profile'
 import { whoami } from '../content/whoami'
-
-function Chip({ children }) {
-  return (
-    <li className="rounded-full border border-line bg-surface px-3 py-1 text-sm text-fg">
-      {children}
-    </li>
-  )
-}
+import Chip from '../components/Chip'
 
 function Whoami() {
   const { name } = profile
