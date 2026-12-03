@@ -1,23 +1,27 @@
-// Pages that will open from the dock (routing comes in lesson 7)
+import { FaGithub, FaInstagram, FaLinkedinIn } from 'react-icons/fa6'
+import { FolderKanban, GraduationCap, Mail, Terminal } from 'lucide-react'
+import { profile } from './profile'
+
+// Pages that open inside the site
 export const dockPages = [
   {
     id: 'whoami',
     label: 'Whoami',
-    initials: '~$',
+    Icon: Terminal,
     tone: 'bg-primary-600',
     to: '/whoami',
   },
   {
     id: 'education',
     label: 'Education',
-    initials: 'Ed',
+    Icon: GraduationCap,
     tone: 'bg-primary-700',
     to: '/education',
   },
   {
     id: 'projects',
     label: 'Projects',
-    initials: 'Pr',
+    Icon: FolderKanban,
     tone: 'bg-secondary-500',
     to: '/projects',
   },
@@ -28,29 +32,34 @@ export const dockLinks = [
   {
     id: 'linkedin',
     label: 'LinkedIn',
-    initials: 'in',
+    Icon: FaLinkedinIn,
     tone: 'bg-[#0a66c2]',
     href: 'https://www.linkedin.com/in/ange-orelien-fosso-77a4aa24b',
   },
   {
     id: 'github',
     label: 'GitHub',
-    initials: 'GH',
-    tone: 'bg-neutral-700',
+    Icon: FaGithub,
+    tone: 'bg-neutral-800 dark:bg-neutral-700',
     href: 'https://github.com/ange-astery',
   },
   {
     id: 'instagram',
     label: 'Instagram',
-    initials: 'IG',
-    tone: 'bg-secondary-600',
+    Icon: FaInstagram,
+    tone: 'bg-linear-to-tr from-[#feda75] via-[#d62976] to-[#4f5bd5]',
     href: 'https://www.instagram.com/ange.astery/',
   },
-  {
-    id: 'mail',
-    label: 'Mail',
-    initials: 'Ma',
-    tone: 'bg-[#0f96c2]',
-    href: 'https://www.instagram.com/ange.astery/',
-  },
+  // The Mail icon only appears once you fill `email` in profile.js
+  ...(profile.email
+    ? [
+        {
+          id: 'mail',
+          label: 'Mail',
+          Icon: Mail,
+          tone: 'bg-primary-500',
+          href: `mailto:${profile.email}`,
+        },
+      ]
+    : []),
 ]

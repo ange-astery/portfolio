@@ -1,15 +1,21 @@
 import { useRef } from 'react'
+import { Link } from 'react-router-dom'
 import { motion, useSpring, useTransform } from 'motion/react'
 
 const BASE_SIZE = 56 // px, icon size when the pointer is far away
 const MAX_SIZE = 88 // px, icon size right under the pointer
 const REACH = 140 // px, distance at which the effect fades out
 
+// Props:
+//   Icon   a vector icon component (lucide / react-icons)
+//   image  OR the path of your own image, e.g. '/icons/projects.png'
+//   to     internal page (React Router)   href  external link or mailto:
 function DockItem({
   label,
-  initials,
-  icon,
+  Icon,
+  image,
   tone = 'bg-primary-600',
+  to,
   href,
   mouseX,
 }) {
@@ -29,30 +35,36 @@ function DockItem({
   )
   const size = useSpring(target, { mass: 0.1, stiffness: 170, damping: 14 })
 
-  const className = `flex h-full w-full items-center justify-center overflow-hidden rounded-2xl text-sm font-semibold text-white shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 ${tone}`
+  const className = `flex h-full w-full items-center justify-center overflow-hidden rounded-2xl text-white shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 ${tone}`
 
-  const content = icon ? (
-    <img src={icon} alt="" className="h-full w-full object-cover" />
+  // Icons use a percentage of the box, so they grow with the magnification
+  const content = image ? (
+    <img src={image} alt="" className="h-full w-full object-cover" />
   ) : (
-    initials
+    <Icon aria-hidden="true" className="h-1/2 w-1/2" />
   )
 
   const isWeb = href?.startsWith('http')
 
-  const element = href ? (
-    <a
-      href={href}
-      aria-label={label}
-      className={className}
-      {...(isWeb ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-    >
-      {content}
-    </a>
-  ) : (
-    <button type="button" aria-label={label} className={className}>
-      {content}
-    </button>
-  )
+  let element
+  if (to) {
+    element = (
+      <Link to={to} aria-label={label} className={className}>
+        {content}
+      </Link>
+    )
+  } else {
+    element = (
+      <a
+        href={href}
+        aria-label={label}
+        className={className}
+        {...(isWeb ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+      >
+        {content}
+      </a>
+    )
+  }
 
   return (
     <motion.div

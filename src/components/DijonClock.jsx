@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { profile } from '../content/profile'
+import { MapPin } from 'lucide-react'
 
 function getTime() {
   return new Intl.DateTimeFormat('en-GB', {
@@ -19,10 +20,7 @@ function DijonClock() {
 
   return (
     <span className="flex items-center gap-2 px-4 text-muted tabular-nums">
-      <span
-        aria-hidden="true"
-        className="h-1.5 w-1.5 rounded-full bg-secondary-500"
-      />
+      <MapPin size={16} aria-hidden="true" />
       {profile.city} {time}
     </span>
   )

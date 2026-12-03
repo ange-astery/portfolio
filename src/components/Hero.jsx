@@ -1,3 +1,4 @@
+import { FileText, Play, User } from 'lucide-react'
 import avatar from '../assets/avatar.webp'
 import Avatar from './Avatar'
 import CopyEmail from './CopyEmail'
@@ -7,6 +8,7 @@ import Status from './Status'
 import ThemeToggle from './ThemeToggle'
 import TopPill from './TopPill'
 import Typewriter from './Typewriter'
+import PillItem from './PillItem'
 import { profile } from '../content/profile'
 import { typingPhrases } from '../content/typing'
 
@@ -21,16 +23,16 @@ function Hero() {
         <span className="hidden sm:inline-flex">
           <DijonClock />
         </span>
-        <span className="px-4 text-muted">play</span>
-        <span className="px-4 text-muted">about</span>
+        <PillItem Icon={Play} label="Play" disabled />
+        <PillItem Icon={User} label="About" to="/whoami" />
         {profile.cv && (
-          <a
+          <PillItem
+            Icon={FileText}
+            label="CV"
             href={profile.cv}
             download
-            className="hidden px-4 text-muted transition-colors hover:text-fg sm:inline"
-          >
-            CV
-          </a>
+            className="hidden sm:flex"
+          />
         )}
         {profile.email && <CopyEmail email={profile.email} />}
       </TopPill>
