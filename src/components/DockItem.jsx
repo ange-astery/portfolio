@@ -1,8 +1,9 @@
 import { useRef } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { motion, useSpring, useTransform } from 'motion/react'
 
-const BASE_SIZE = 56 // px, icon size when the pointer is far away
+// px, icon size when the pointer is far away (smaller on phones)
+const BASE_SIZE = window.matchMedia('(max-width: 639px)').matches ? 40 : 56
 const MAX_SIZE = 88 // px, icon size right under the pointer
 const REACH = 140 // px, distance at which the effect fades out
 
@@ -18,8 +19,18 @@ function DockItem({
   to,
   href,
   mouseX,
+  className: extra = '',
 }) {
   const ref = useRef(null)
+  const { pathname } = useLocation()
+  const active = to === pathname
+  const navigate = useNavigate()
+
+  // Remember where the click happened so the page can open from there
+  function originState() {
+    const box = ref.current.getBoundingClientRect()
+    return { origin: { x: box.x + box.width / 2, y: box.y } }
+  }
 
   // Distance between the pointer and the center of this icon
   const distance = useTransform(mouseX, (x) => {
@@ -49,7 +60,18 @@ function DockItem({
   let element
   if (to) {
     element = (
-      <Link to={to} aria-label={label} className={className}>
+      <Link
+        to={to}
+        aria-label={label}
+        aria-current={active ? 'page' : undefined}
+        className={className}
+        onClick={(event) => {
+          // keep the browser behaviour for open-in-new-tab clicks
+          if (event.metaKey || event.ctrlKey || event.shiftKey) return
+          event.preventDefault()
+          if (!active) navigate(to, { state: originState() })
+        }}
+      >
         {content}
       </Link>
     )
@@ -70,9 +92,12 @@ function DockItem({
     <motion.div
       ref={ref}
       style={{ width: size, height: size }}
-      className="group relative shrink-0"
+      className={`group relative shrink-0 ${extra}`}
     >
       {element}
+      {active && (
+        <motion.span layoutId="dock-dot" className="absolute -bottom-1.5 left-1/2 -ml-0.5 h-1 w-1 rounded-full bg-fg sm:-bottom-2" />
+      )}
       <span
         aria-hidden="true"
         className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 -translate-x-1/2 rounded-full bg-fg px-3 py-1 text-xs font-medium whitespace-nowrap text-bg opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-has-[:focus-visible]:opacity-100"

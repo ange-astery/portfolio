@@ -1,9 +1,10 @@
 import { FaGithub, FaInstagram, FaLinkedinIn } from 'react-icons/fa6'
-import { FolderKanban, GraduationCap, Mail, Terminal } from 'lucide-react'
+import { FolderKanban, GraduationCap, House, Mail, Terminal } from 'lucide-react'
 import { profile } from './profile'
 
 // Pages that open inside the site
 export const dockPages = [
+  { id: 'home', label: 'Home', Icon: House, tone: 'bg-primary-800', to: '/' },
   {
     id: 'whoami',
     label: 'Whoami',
@@ -55,6 +56,7 @@ export const dockLinks = [
     ? [
         {
           id: 'mail',
+          className: 'hidden sm:block',
           label: 'Mail',
           Icon: Mail,
           tone: 'bg-primary-500',
