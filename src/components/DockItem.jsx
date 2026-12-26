@@ -24,6 +24,8 @@ function DockItem({
   const ref = useRef(null)
   const { pathname } = useLocation()
   const active = to === pathname
+  // A detail page (/projects/macin) still belongs to its dock section
+  const inSection = active || (to !== '/' && pathname.startsWith(`${to}/`))
   const navigate = useNavigate()
 
   // Remember where the click happened so the page can open from there
@@ -95,7 +97,7 @@ function DockItem({
       className={`group relative shrink-0 ${extra}`}
     >
       {element}
-      {active && (
+      {inSection && (
         <motion.span layoutId="dock-dot" className="absolute -bottom-1.5 left-1/2 -ml-0.5 h-1 w-1 rounded-full bg-fg sm:-bottom-2" />
       )}
       <span

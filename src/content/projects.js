@@ -2,7 +2,7 @@ import { Brain, GraduationCap, HeartPulse, Landmark, LayoutGrid, Timer } from 'l
 
 export const filters = ['All', 'Mobile', 'Backend', 'AI', 'Systems']
 
-// Optional per project: image: '/projects/x.webp', repo: 'https://…', demo: 'https://…'
+// Optional per project: year, role, image: '/projects/x.webp', repo: 'https://…', demo: 'https://…'
 export const projects = [
   {
     id: 'macin',
@@ -22,6 +22,8 @@ export const projects = [
   {
     id: 'myspad',
     name: 'MySPAD and MySPAD PRO',
+    year: '2026',
+    role: 'Intern developer',
     featured: true,
     Icon: HeartPulse,
     tone: 'bg-secondary-600',
