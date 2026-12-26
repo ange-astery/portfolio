@@ -1,22 +1,13 @@
-import BackLink from '../components/BackLink'
 import EducationCard from '../components/EducationCard'
+import PageHeader from '../components/PageHeader'
 import { education } from '../content/education'
 
 function Education() {
   return (
-    <div className="mx-auto max-w-2xl px-6 py-6 pb-24">
-      <div className="flex justify-center">
-        <BackLink />
-      </div>
+    <div className="mx-auto max-w-2xl px-6 pt-16 pb-36">
+      <PageHeader title="Education" intro={education.intro} />
 
-      <header className="mt-12 text-center">
-        <h1 className="text-4xl font-medium tracking-tight text-fg sm:text-5xl">
-          Education
-        </h1>
-        <p className="mt-3 text-muted">{education.intro}</p>
-      </header>
-
-      <div className="mt-12 space-y-6">
+      <div className="space-y-6">
         {education.stops.map((stop) => (
           <EducationCard key={stop.id} {...stop} />
         ))}

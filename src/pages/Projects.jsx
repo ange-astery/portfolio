@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
+import { Link } from 'react-router-dom'
 import Chip from '../components/Chip'
 import PageHeader from '../components/PageHeader'
 import { filters, projects } from '../content/projects'
 
-function ProjectWindow({ name, featured, Icon, tone, image, summary, points, stack, status, repo, demo }) {
+function ProjectWindow({ slug, name, featured, Icon, tone, image, summary, points, stack, status, repo, demo }) {
   return (
     <motion.li
       layout
@@ -15,12 +16,15 @@ function ProjectWindow({ name, featured, Icon, tone, image, summary, points, sta
     >
       <div className={`flex items-center gap-3 px-5 py-4 text-white ${tone}`}>
         <Icon size={22} aria-hidden="true" />
-        <h2 className="text-lg font-medium">{name}</h2>
+        <h2 className="text-lg font-medium">
+          <Link to={`/projects/${slug}`} className="underline-offset-4 hover:underline">{name}</Link>
+        </h2>
         {status && <span className="ml-auto text-sm">{status}</span>}
       </div>
       {image && <img src={image} alt={`Screenshot of ${name}`} className="aspect-video w-full object-cover" />}
       <div className="flex flex-1 flex-col gap-4 p-5">
         <p className="text-fg">{summary}</p>
+        <Link to={`/projects/${slug}`} className="text-sm font-medium text-primary-700 dark:text-primary-400">View project</Link>
         {points && (
           <ul className="list-disc space-y-1 pl-5 text-sm text-muted">
             {points.map((point) => <li key={point}>{point}</li>)}
@@ -65,7 +69,7 @@ function Projects() {
       </div>
       <ul className="grid gap-5 sm:grid-cols-2">
         <AnimatePresence mode="popLayout">
-          {visible.map(({ id, ...project }) => <ProjectWindow key={id} {...project} />)}
+          {visible.map(({ id, ...project }) => <ProjectWindow key={id} slug={id} {...project} />)}
         </AnimatePresence>
       </ul>
     </div>
