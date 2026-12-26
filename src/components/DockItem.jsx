@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { motion, useSpring, useTransform } from 'motion/react'
 
@@ -22,6 +22,8 @@ function DockItem({
   className: extra = '',
 }) {
   const ref = useRef(null)
+  // Falls back to the vector icon while the image file is missing
+  const [broken, setBroken] = useState(false)
   const { pathname } = useLocation()
   const active = to === pathname
   // A detail page (/projects/macin) still belongs to its dock section
@@ -51,8 +53,8 @@ function DockItem({
   const className = `flex h-full w-full items-center justify-center overflow-hidden rounded-2xl text-white shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 ${tone}`
 
   // Icons use a percentage of the box, so they grow with the magnification
-  const content = image ? (
-    <img src={image} alt="" className="h-full w-full object-cover" />
+  const content = image && !broken ? (
+    <img src={image} alt="" onError={() => setBroken(true)} className="h-full w-full object-cover" />
   ) : (
     <Icon aria-hidden="true" className="h-1/2 w-1/2" />
   )

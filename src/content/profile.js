@@ -4,6 +4,4 @@ export const profile = {
   email: 'angeorelienfosso@gmail.com',
   // Put your CV in public/ with this exact name, or set '' to hide the button
   cv: '/cv-ange-orelien.pdf',
-  timeZone: 'Europe/Paris',
-  city: 'Dijon',
 }

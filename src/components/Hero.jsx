@@ -1,13 +1,14 @@
-import { FileText, Play, User } from 'lucide-react'
+import { FileText } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import avatar from '../assets/avatar.webp'
 import Avatar from './Avatar'
+import PillItem from './PillItem'
+import HomeSections from './HomeSections'
 import CopyEmail from './CopyEmail'
-import DijonClock from './DijonClock'
 import Status from './Status'
 import ThemeToggle from './ThemeToggle'
 import TopPill from './TopPill'
 import Typewriter from './Typewriter'
-import PillItem from './PillItem'
 import { profile } from '../content/profile'
 import { typingPhrases } from '../content/typing'
 
@@ -16,21 +17,16 @@ function Hero() {
   const year = new Date().getFullYear()
 
   return (
-    <section className="flex min-h-screen flex-col items-center px-6 pt-6 pb-28">
+    <>
+    <section className="flex min-h-[90svh] flex-col items-center px-6 pt-6">
       <TopPill>
         <ThemeToggle />
-        <span className="hidden sm:inline-flex">
-          <DijonClock />
-        </span>
-        <PillItem Icon={Play} label="Play" disabled />
-        <PillItem Icon={User} label="About" to="/whoami" />
         {profile.cv && (
           <PillItem
             Icon={FileText}
             label="CV"
             href={profile.cv}
             download
-            className="hidden sm:flex"
           />
         )}
         {profile.email && <CopyEmail email={profile.email} />}
@@ -52,13 +48,20 @@ function Hero() {
           className="min-h-14 max-w-xl text-lg text-muted sm:min-h-8"
         />
 
+        <div className="flex flex-wrap justify-center gap-3">
+          <Link to="/projects" className="rounded-full bg-primary-700 px-6 py-2.5 font-medium text-white">View my work</Link>
+          <Link to="/whoami" className="rounded-full border border-line px-6 py-2.5 font-medium text-fg">Who I am</Link>
+        </div>
+
         <Status />
       </div>
 
-      <p className="text-sm text-muted">
-        © {year} {name}
-      </p>
     </section>
+    <HomeSections />
+    <footer className="px-6 pb-32 text-center text-sm text-muted">
+      © {year} {name}
+    </footer>
+    </>
   )
 }
 

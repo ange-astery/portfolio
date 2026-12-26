@@ -1,5 +1,6 @@
 import { AnimatePresence } from 'motion/react'
 import { Route, Routes, useLocation } from 'react-router-dom'
+import Cursor from './components/Cursor'
 import Dock from './components/Dock'
 import Hero from './components/Hero'
 import PageTransition from './components/PageTransition'
@@ -14,6 +15,7 @@ function App() {
 
   return (
     <>
+      <Cursor />
       <main className="overflow-x-clip">
         <AnimatePresence mode="wait" onExitComplete={() => window.scrollTo(0, 0)}>
           <PageTransition key={location.pathname} origin={location.state?.origin}>
