@@ -59,6 +59,8 @@ export const dockLinks = [
           className: 'hidden sm:block',
           label: 'Mail',
           Icon: Mail,
+          // save your downloaded icon as public/icons/gmail.png
+          image: '/icons/gmail.png',
           tone: 'bg-primary-500',
           href: `mailto:${profile.email}`,
         },

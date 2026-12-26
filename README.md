@@ -1,22 +1,12 @@
-# Portfolio — Ange Orelien
+# Portfolio of Ange Orelien
 
-Personal portfolio built with React, Vite and Tailwind CSS v4.
-Minimal home page, a dock that opens pages, light and dark themes, Astery palette.
-
-## Run locally
+React, Vite, Tailwind CSS and Motion.
 
 ```bash
 npm install
-npm run dev
+npm run dev     # local site
+npm run lint
+npm run build
 ```
 
-## Scripts
-
-- `npm run dev` starts the dev server
-- `npm run build` builds for production
-- `npm run lint` checks the code
-- `npm run format` formats the code with Prettier
-
-## Status
-
-Work in progress. See the Issues and Milestones tabs.
+Content lives in `src/content/`. One branch per issue, Conventional Commits, squash merge.
