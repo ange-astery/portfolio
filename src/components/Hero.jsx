@@ -3,7 +3,6 @@ import avatar from '../assets/avatar.webp'
 import Avatar from './Avatar'
 import CopyEmail from './CopyEmail'
 import DijonClock from './DijonClock'
-import Dock from './Dock'
 import Status from './Status'
 import ThemeToggle from './ThemeToggle'
 import TopPill from './TopPill'
@@ -17,7 +16,7 @@ function Hero() {
   const year = new Date().getFullYear()
 
   return (
-    <section className="flex min-h-screen flex-col items-center px-6 py-6">
+    <section className="flex min-h-screen flex-col items-center px-6 pt-6 pb-28">
       <TopPill>
         <ThemeToggle />
         <span className="hidden sm:inline-flex">
@@ -54,7 +53,6 @@ function Hero() {
         />
 
         <Status />
-        <Dock />
       </div>
 
       <p className="text-sm text-muted">

@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
 import avatar from '../assets/avatar.webp'
 import Avatar from '../components/Avatar'
-import BackLink from '../components/BackLink'
 import Section from '../components/Section'
 import { profile } from '../content/profile'
 import { whoami } from '../content/whoami'
@@ -11,12 +10,8 @@ function Whoami() {
   const { name } = profile
 
   return (
-    <div className="mx-auto max-w-2xl px-6 py-6 pb-24">
-      <div className="flex justify-center">
-        <BackLink />
-      </div>
-
-      <header className="mt-12 flex flex-col items-center gap-4 text-center">
+    <div className="mx-auto max-w-2xl px-6 pt-16 pb-36">
+      <header className="flex flex-col items-center gap-4 text-center">
         <Avatar src={avatar} alt={`Portrait of ${name}`} size={112} />
         <h1 className="text-4xl font-medium tracking-tight text-fg sm:text-5xl">
           {name}

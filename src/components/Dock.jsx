@@ -14,13 +14,13 @@ function Dock() {
         if (!reduceMotion) mouseX.set(event.clientX)
       }}
       onMouseLeave={() => mouseX.set(Infinity)}
-      className="inline-flex flex-wrap items-end justify-center gap-3 rounded-3xl border border-line bg-surface/70 p-3 shadow-lg backdrop-blur sm:h-20 sm:flex-nowrap"
+      className="pointer-events-auto inline-flex h-14 items-end justify-center gap-1 rounded-3xl border border-line bg-surface/70 p-1.5 shadow-lg backdrop-blur sm:h-20 sm:gap-3 sm:p-3"
     >
       {dockPages.map((item) => (
         <DockItem key={item.id} mouseX={mouseX} {...item} />
       ))}
 
-      <span aria-hidden="true" className="mx-1 h-10 w-px self-center bg-line" />
+      <span aria-hidden="true" className="mx-0.5 h-8 sm:mx-1 sm:h-10 w-px self-center bg-line" />
 
       {dockLinks.map((item) => (
         <DockItem key={item.id} mouseX={mouseX} {...item} />

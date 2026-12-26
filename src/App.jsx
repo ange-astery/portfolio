@@ -1,4 +1,6 @@
-import { Route, Routes } from 'react-router-dom'
+import { AnimatePresence } from 'motion/react'
+import { Route, Routes, useLocation } from 'react-router-dom'
+import Dock from './components/Dock'
 import Hero from './components/Hero'
 import ScrollToTop from './components/ScrollToTop'
 import ComingSoon from './pages/ComingSoon'
@@ -6,6 +8,8 @@ import Education from './pages/Education'
 import Whoami from './pages/Whoami'
 
 function App() {
+  const location = useLocation()
+
   return (
     <main>
       <ScrollToTop />
